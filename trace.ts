@@ -9,7 +9,8 @@ function stepHeading(block: ReturnType<typeof parse>[number]) {
 	if (block.type !== "heading" || block.depth !== 3) return;
 	const [prefix, ref, suffix] = block.children;
 	if (prefix?.type !== "text" || block.children.length > 3) return;
-	if (ref && (ref.type !== "inlineCode" || !/\p{Zs}[—–-]\p{Zs}$/u.test(prefix.value))) return;
+	// A heading may name the language before the symbol, as in "Step 1 — Go · `Count`".
+	if (ref && (ref.type !== "inlineCode" || !/\d\p{Zs}[—–-]\p{Zs}/u.test(prefix.value))) return;
 	if (suffix && (suffix.type !== "text" || !/^(?:#L|:)[1-9]\d{0,7}$/.test(suffix.value))) return;
 	// Normalize the step word only. File names and code must stay byte-for-byte as supplied by Roam.
 	const text =
