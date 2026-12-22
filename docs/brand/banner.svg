@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">Workbench for Pi Roam</title>
+<desc id="desc">An amber signal connects three layers of code. Follow one value through your code.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2=".2">
+    <stop stop-color="#081320"/><stop offset="1" stop-color="#10283c"/>
+  </linearGradient>
+  <linearGradient id="glass" x2="0.35" y2="1">
+    <stop stop-color="#1b4858"/><stop offset="1" stop-color="#0e2339"/>
+  </linearGradient>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="13" cy="13" r="1.25" fill="#92becf" opacity=".23"/>
+  </pattern>
+  <g id="layer" stroke-linejoin="round" stroke-width="2">
+    <path d="M-148 0v9q0 5 9 9L-13 76q13 6 26 0l126-58q9-4 9-9V0" fill="#0a1421"/>
+    <path d="m-139-8 126-58q13-6 26 0L139-8q18 8 0 16L13 66q-13 6-26 0L-139 8q-18-8 0-16Z" fill="url(#glass)"/>
+    <path d="m-110-4 101-47q9-4 18 0L110-4q9 4 0 8L9 51q-9 4-18 0L-110 4q-9-4 0-8Z" opacity=".32" fill="none"/>
+  </g>
+  <g id="node" stroke="#ffbf70" stroke-width="2.5">
+    <circle r="8" fill="#0a1421"/><circle r="2" fill="#ffbf70"/>
+  </g>
+</defs>
+<rect width="1280" height="360" fill="url(#sky)"/>
+<rect x="650" width="630" height="360" fill="url(#grid)"/>
+<g transform="translate(72 46) scale(.73)">
+<path d="M12 26 33 76 51 39 69 76 90 26" fill="none" stroke="#61e7c2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="51" cy="39" r="10" fill="#ffb965" stroke="#0a1421" stroke-width="4"/>
+</g>
+<text x="169" y="92" fill="#a8c6da" font-size="21" font-family="ui-monospace, Menlo, monospace" font-weight="600" letter-spacing="3.6">PI ROAM PLUGIN</text>
+<text x="70" y="213" fill="#eff7fc" font-family="Helvetica Neue,Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="-5.5">Workbench</text>
+<text x="77" y="278" fill="#bcd1e1" font-family="Helvetica Neue,Arial,sans-serif" font-size="35" letter-spacing="-.6">Follow one value through your code.</text>
+<g transform="translate(965 180)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#61859f" stroke-width="1.5" opacity=".65" stroke-dasharray="4 8">
+    <path d="M-148-77v154M148-77v154M0-146V146M-260-129 274 117M-260 129 274-117"/>
+  </g>
+  <use href="#layer" y="77" stroke="#7ea5f6"/>
+  <path d="M-63 85 0 114l63-29" stroke="#7ea5f6" stroke-width="4"/>
+  <use href="#layer" stroke="#89c3e6"/>
+  <g stroke="#9cdaf9" stroke-width="4"><path d="M-35 22 0 38l54-25M-12 21l12 6 32-15"/></g>
+  <use href="#layer" y="-77" stroke="#61e7c2"/>
+  <path d="M-23-95l-38 18 26 12M23-59l38-18-26-12M-11-55l22-44" stroke="#90f7d8" stroke-width="6"/>
+  <path d="M-232-120l95 44v77l54 25v76l83 38 139-64v-77l94-43" stroke="#ffbf70" stroke-width="3.5"/>
+  <path d="m220-49 14 5-6 13" stroke="#ffbf70" stroke-width="3.5"/>
+  <use href="#node" x="-232" y="-120"/><use href="#node" x="-137" y="-76"/>
+  <use href="#node" x="-137" y="1"/><use href="#node" x="-83" y="26"/>
+  <use href="#node" x="-83" y="102"/><use href="#node" y="140"/>
+  <use href="#node" x="139" y="76"/><use href="#node" x="139" y="-1"/>
+</g>
+</svg>
