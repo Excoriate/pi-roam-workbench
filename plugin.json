@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "stdlib.workbench",
+	"version": "1.2.0",
+	"title": "Workbench",
+	"description": "Explain code from first principles, follow data across boundaries and test your predictions in chat.",
+	"icon": "task_alt",
+	"requires": ["pi.transcript", "pi.sessions", "pi.files", "pi.html-widgets", "pi.canvas"]
+}

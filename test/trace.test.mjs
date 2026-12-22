@@ -1,0 +1,142 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { route, sequence } from "../trace.ts";
+
+const fenced = (body) => `Intro\n\n\x60\x60\x60mermaid\nsequenceDiagram\n${body}\n\x60\x60\x60\n\nConclusion`;
+const valid = "participant T as Total\nT->>S: sum([-2, 1])\nS-->>T: -1";
+test("replay preserves alias, direction and signed values", () => {
+	assert.deepEqual(sequence(fenced(valid)), [
+		{ from: "Total", to: "S", label: "sum([-2, 1])" },
+		{ from: "S", to: "Total", label: "-1" },
+	]);
+	assert.equal(sequence(fenced(valid).replaceAll("\n", "\r\n")).length, 2);
+});
+test("duplicate aliases never collapse two lifelines into one", () => {
+	for (const participants of ["participant A as B", "actor A as Queue\nactor B as Queue"]) {
+		const steps = sequence(fenced(`${participants}\nA->>B: Ping\nB-->>A: Pong`));
+		assert.deepEqual(steps, [
+			{ from: "A", to: "B", label: "Ping" },
+			{ from: "B", to: "A", label: "Pong" },
+		]);
+	}
+});
+test("comparisons and object values remain readable in the walkthrough", () => {
+	const steps = sequence(fenced("A->>B: x > 2\nB-->>A: {x: 2}\nA->>B: x < 3"));
+	assert.deepEqual(
+		steps.map((step) => step.label),
+		["x > 2", "{x: 2}", "x < 3"],
+	);
+});
+test("reject ambiguous, non-linear, multiple and oversized traces", () => {
+	for (const bad of [
+		"",
+		"sequenceDiagram",
+		fenced(valid) + fenced(valid),
+		fenced(`${valid}\nNote over T: delay`),
+		fenced(`par x\n${valid}\nend`),
+		fenced(`${valid}\nS->>T: <img>`),
+		fenced("S->>T: a\n".repeat(25)),
+		fenced(valid).replace("mermaid", "text"),
+		fenced(valid).slice(0, -18),
+	])
+		assert.deepEqual(sequence(bad), []);
+});
+
+const sample = "### Step 2 — sum.ts:5\n\n```ts\nreturn a + b;\n```";
+const code = "```js\nreturn 2*x\n```";
+const map = "```mermaid\nflowchart LR\nT --> S\n```";
+test("excerpts and a context map coexist with one sequence, by step number only", () => {
+	for (const other of [map, code, code.replaceAll("```", "~~~")]) {
+		for (const text of [`${other}\n${fenced(valid)}`, `${fenced(valid)}\n${other}`]) {
+			const steps = sequence(`${text}\n${sample}`);
+			assert.equal(steps.length, 2);
+			assert.equal(steps[0].sample, undefined);
+			assert.deepEqual(steps[1].sample, { title: "sum.ts:5", code: "return a + b;" });
+		}
+	}
+});
+test("no association for duplicate, remote, oversized or unlabelled excerpts", () => {
+	for (const text of [
+		`${sample}\n${sample}`,
+		sample.replace("sum.ts:5", "source\nOther topic"),
+		sample.replace("a + b", "x".repeat(1201)),
+		sample.replace("```ts", "```"),
+		code,
+		sample.replace("Step 2", "Step 22"),
+	]) {
+		const steps = sequence(`${fenced(valid)}\n${text}`);
+		assert.equal(steps.length, 2);
+		assert.ok(steps.every((s) => s.sample === undefined));
+	}
+});
+test("replay never promotes quoted examples, ambiguous sequences or unclosed fences", () => {
+	for (const text of [
+		`\`\`\`\`md\n${fenced(valid)}\n\`\`\`\``,
+		`${fenced(valid)}\n${fenced(valid)}`,
+		`${fenced(valid)}\n\`\`\`js`,
+		fenced(valid).replace("mermaid", "Mermaid"),
+		fenced(valid).replace("mermaid", "mmd"),
+		fenced(valid) + "x".repeat(64000),
+	])
+		assert.deepEqual(sequence(text), []);
+});
+
+test("the path overview shows return trips without inventing neighbors", () => {
+	const steps = sequence(fenced("A->>B: start\nB->>C: ask\nC-->>B: no\nB-->>A: end"));
+	assert.deepEqual(route(steps), ["A", "B", "C"]);
+	for (const event of [
+		{ from: "C", to: "A" },
+		{ from: "B", to: "B" },
+		{ from: "F", to: "G" },
+	]) {
+		assert.equal(route([...steps, event]), undefined);
+	}
+});
+
+test("substeps, other sections and superseded explanations cannot lend source", () => {
+	for (const heading of ["Step 2.1", "Step 1–2", "Step 2/3"]) {
+		const steps = sequence([fenced(valid), sample.replace("Step 2", heading)].join("\n"));
+		assert.deepEqual(steps, sequence(fenced(valid)));
+	}
+	for (const parts of [
+		[sample, fenced(valid)],
+		[fenced(valid), "## Setup", sample],
+		[fenced(valid), "<!-- older", sample, "-->"],
+	]) {
+		assert.deepEqual(sequence(parts.join("\n")), sequence(fenced(valid)));
+	}
+	for (const prefix of ["%% revised", "---\ntitle: After\n---"]) {
+		assert.deepEqual(
+			sequence(
+				[fenced(valid), fenced(valid).replace("sequenceDiagram", `${prefix}\nsequenceDiagram`), sample].join("\n"),
+			),
+			[],
+		);
+	}
+});
+
+test("do not resurrect a superseded diagram from a comment", () => {
+	assert.deepEqual(sequence(["<!-- historical", fenced(valid), "-->"].join("\n")), []);
+	assert.equal(sequence([code.replace("return 2*x", "<!--"), fenced(valid)].join("\n")).length, 2);
+});
+
+test("follow Roam block boundaries for hidden markup, quotes and underlined sections", () => {
+	const plain = sequence(fenced(valid));
+	for (const section of ["Reproduce\n---------", "Reproduce\n=========", "## Reproduce"]) {
+		assert.deepEqual(sequence([fenced(valid), section, sample].join("\n\n")), plain);
+	}
+	for (const element of ["pre", "details"]) {
+		const wrap = (text) => `<${element}>\n${text}\n</${element}>`;
+		assert.deepEqual(sequence(wrap(fenced(valid))), []);
+		assert.deepEqual(sequence([fenced(valid), wrap(sample)].join("\n\n")), plain);
+	}
+	assert.deepEqual(
+		sequence(
+			fenced(valid)
+				.split("\n")
+				.map((line) => `> ${line}`)
+				.join("\n"),
+		),
+		[],
+	);
+});

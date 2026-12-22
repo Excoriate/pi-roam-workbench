@@ -1,0 +1,264 @@
+.popup {
+	width: min(25rem, calc(100vw - 2rem));
+	max-height: min(36rem, calc(100dvh - 3rem));
+	overflow: auto;
+}
+.content {
+	display: grid;
+	gap: 0.7rem;
+	padding: 0.9rem;
+	font-size: 0.875rem;
+	line-height: 1.35;
+	color: var(--semantic-color-text-primary);
+}
+.bar,
+.banner,
+.rows button,
+.stats div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+.content button,
+.content input {
+	font: inherit;
+	color: inherit;
+	border-radius: 0.52rem;
+	background: transparent;
+	padding: 0.42rem 0.6rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	text-align: left;
+}
+.content button {
+	cursor: pointer;
+	font-weight: 550;
+}
+.content button:hover,
+.content button:focus-visible {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-color: var(--semantic-color-border-information);
+}
+.content button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.content button:focus-visible,
+.content input:focus-visible {
+	outline: 2px solid var(--semantic-color-border-information);
+	outline-offset: 1px;
+}
+.content small,
+.note,
+.path,
+.banner span {
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.77rem;
+	font-weight: 400;
+}
+.content small {
+	display: block;
+	margin-top: 0.15rem;
+}
+.bar strong {
+	margin-right: auto;
+	font-size: 1rem;
+}
+.bar button {
+	border: 0;
+	padding: 0.25rem 0.45rem;
+}
+.tabs,
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.4rem;
+}
+.tabs {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tabs button {
+	text-align: center;
+	font-size: 0.84rem;
+	padding-inline: 0.15rem;
+	overflow-wrap: anywhere;
+}
+.tabs button[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-color: var(--semantic-color-border-information);
+}
+.grid button {
+	padding: 0.65rem;
+	overflow-wrap: anywhere;
+}
+.content .banner {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	padding: 0.65rem;
+}
+.path,
+.task,
+.rows span {
+	overflow-wrap: anywhere;
+}
+.rows,
+.stats {
+	display: grid;
+	gap: 0.25rem;
+}
+.rows button {
+	border-color: transparent;
+	min-width: 0;
+}
+.rows small {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.stats {
+	padding: 0.65rem;
+	border-radius: 0.6rem;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	font-size: 0.8rem;
+}
+.stats b {
+	text-align: right;
+}
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	font-size: 0.8rem;
+}
+.content p {
+	margin: 0.25rem 0;
+	color: var(--semantic-color-text-secondary);
+}
+.player {
+	margin-block: 0.6rem 0.25rem;
+	font-size: 0.85rem;
+	color: var(--semantic-color-text-primary);
+}
+.player button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	padding: 0.35rem 0.7rem;
+	border-radius: 0.5rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	background: transparent;
+}
+.player .start,
+.player button:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+.player button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.trace {
+	margin-block: 0.5rem;
+	padding: 0.8rem;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 0.8rem;
+	overflow-wrap: anywhere;
+}
+.actors {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	gap: 0.8rem;
+	align-items: center;
+	text-align: center;
+}
+.actors span {
+	font-size: 1.55rem;
+}
+.actors small {
+	display: block;
+	font-weight: 400;
+	color: var(--semantic-color-text-secondary);
+}
+.exchange {
+	text-align: center;
+	font:
+		1rem / 1.5 ui-monospace,
+		monospace;
+	padding: 0.7rem;
+	margin-block: 0.75rem;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-radius: 0.5rem;
+}
+.controls,
+.stops {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+.controls {
+	justify-content: space-between;
+	margin-bottom: 0.9rem;
+}
+.controls label {
+	cursor: pointer;
+}
+.stops button {
+	min-width: 2rem;
+	padding: 0.35rem;
+	font-variant-numeric: tabular-nums;
+}
+.stops button[aria-current] {
+	color: var(--semantic-color-text-primary);
+	border-color: var(--semantic-color-border-information);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	font-weight: 700;
+}
+.player button:focus-visible {
+	outline: 2px solid var(--semantic-color-border-information);
+	outline-offset: 1px;
+}
+.sample {
+	margin-bottom: 1rem;
+	border-inline-start: 3px solid var(--semantic-color-border-information);
+	padding-inline-start: 0.8rem;
+}
+.sample pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	margin: 0.4rem 0 0;
+	font:
+		0.85rem / 1.55 ui-monospace,
+		monospace;
+}
+.player .bar {
+	flex-wrap: wrap;
+}
+.pathway {
+	display: flex;
+	align-items: stretch;
+}
+.pathway > div {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+.pathway b {
+	flex: 1;
+	padding: 0.4rem 0.1rem;
+	font-size: 0.95em;
+	border: 1px solid var(--semantic-color-border-secondary);
+	color: var(--semantic-color-text-secondary);
+	border-radius: 0.5rem;
+	text-align: center;
+}
+.pathway b[data-active="true"] {
+	border-color: var(--semantic-color-border-information);
+	color: inherit;
+}
+.pathway small {
+	display: block;
+	font-weight: 400;
+}
+.pathway span {
+	font-size: 1.35rem;
+	padding: 0 0.15rem;
+}
