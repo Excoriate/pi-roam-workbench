@@ -85,6 +85,23 @@ test("translated steps preserve later samples and source spelling across Unicode
 		assert.ok(read(other).every((step) => !step.sample));
 	}
 });
+test("a language before an inline symbol preserves the exact snippets on either side", () => {
+	const trace = fenced("Emitter->>Wire: limit = 0\nWire->>Reader: {}\nReader-->>Caller: limit = 5");
+	const parts = [
+		"### Step 1 — Go · `Limit`\n```go\nLimit int\n```",
+		"### Step 2 — JSON · `body`\nA description.\n\n```json\n{}\n```",
+		'### Step 3 — Python · `dict.get`\n```python\nbody.get("limit", 5)\n```',
+	];
+	const steps = sequence([trace, ...parts].join("\n\n"));
+	assert.deepEqual(
+		steps.map((step) => step.sample),
+		[
+			{ title: "Go · Limit", language: "go", code: "Limit int" },
+			undefined,
+			{ title: "Python · dict.get", language: "python", code: 'body.get("limit", 5)' },
+		],
+	);
+});
 test("retain punctuation in language tags and reject titles that disguise a step number", () => {
 	for (const language of ["c++", "c#", "objective-c", "hcl", "sql", "rust", "bash", "yaml", "elixir"]) {
 		const steps = sequence(`${fenced(valid)}\n${sample.replace("```ts", `\`\`\`${language}`)}`);
