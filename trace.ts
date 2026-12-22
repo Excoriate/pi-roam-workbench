@@ -1,8 +1,23 @@
 import { githubTags, parse } from "@earendil-works/elanor-markdown/core";
 
 // Read a small, unambiguous subset of finished answers. Roam still renders the original.
-type Sample = { title: string; code: string };
+type Sample = { title: string; language: string; code: string };
 export type Exchange = { from: string; to: string; label: string; sample?: Sample };
+
+// Keep the step number in plain text. A single inline source reference may follow it.
+function stepHeading(block: ReturnType<typeof parse>[number]) {
+	if (block.type !== "heading" || block.depth !== 3) return;
+	const [prefix, ref, suffix] = block.children;
+	if (prefix?.type !== "text" || block.children.length > 3) return;
+	if (ref && (ref.type !== "inlineCode" || !/\p{Zs}[—–-]\p{Zs}$/u.test(prefix.value))) return;
+	if (suffix && (suffix.type !== "text" || !/^(?:#L|:)[1-9]\d{0,7}$/.test(suffix.value))) return;
+	// Normalize the step word only. File names and code must stay byte-for-byte as supplied by Roam.
+	const text =
+		prefix.value.replace(/^\S+/u, (word) => word.normalize("NFC")) + (ref?.code ?? "") + (suffix?.value ?? "");
+	return /^(?:Step|Paso|Stap|Étape|Passo|Schritt|Krok|Шаг|Ad[ıI]m|Langkah)\p{Zs}([1-9]\d?)(?:\p{Zs}[—–-]\p{Zs}(.{1,140}))?$/iu.exec(
+		text,
+	);
+}
 
 // Use the same block boundaries as the transcript. A diagram inside a quote,
 // a collapsed element or a code example cannot own the footer of this answer.
@@ -25,11 +40,7 @@ function sections(markdown: string) {
 		}
 		if (block.type === "codeBlock" && block.open) return;
 		if (!inWalkthrough || block.type !== "heading") continue;
-		const heading = block.children[0];
-		const step =
-			block.depth === 3 && block.children.length === 1 && heading?.type === "text"
-				? /^Step ([1-9]\d?)(?: [—–-] (.{1,140}))?$/.exec(heading.value)
-				: null;
+		const step = stepHeading(block);
 		if (!step) {
 			inWalkthrough = false;
 			continue;
@@ -40,11 +51,12 @@ function sections(markdown: string) {
 			!samples.has(number) &&
 			excerpt?.type === "codeBlock" &&
 			excerpt.language &&
+			/^[a-z0-9][a-z0-9_.+#-]{0,39}$/i.test(excerpt.language) &&
 			excerpt.code.trim() &&
 			excerpt.code.length <= 1200 &&
 			excerpt.code.split("\n").length <= 12
 		) {
-			samples.set(number, { title: step[2] ?? "", code: excerpt.code });
+			samples.set(number, { title: step[2] ?? "", language: excerpt.language, code: excerpt.code });
 		} else samples.set(number, undefined);
 	}
 	if (diagram) return { diagram, samples };

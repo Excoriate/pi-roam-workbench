@@ -1,5 +1,13 @@
 # Workbench
 
+## [1.3.0]
+
+Pin a step and compare two exchanges in the same answer. Trace a field
+across languages with **Visual → Trace a contract**. Each excerpt shows
+the language from its fence. Numbered headings can use inline code for
+the source reference. The reader also recognizes several translated step
+headings, including Paso, Stap and Étape.
+
 ## [1.2.0]
 
 Walk through a code explanation alongside source excerpts. Jump between

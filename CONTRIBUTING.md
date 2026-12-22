@@ -31,11 +31,11 @@ The [development guide](docs/guides/local-development.md) covers Chromium,
 the npm equivalents and testing in a separate Pi. Use the smallest check
 that exercises your change while you work.
 
-| What you want to change | Start here | Focused check |
-| --- | --- | --- |
-| Which code appears at a step | [Trace parser](trace.ts) and [player](replay.tsx) | `node --test test/trace.test.mjs` |
-| What a draft asks Pi to do | [Drafts](model.ts) and [labels](messages.ts) | `node --test test/workbench.test.mjs` |
-| How a choice changes the decision | [Decision board](board.ts) | `node --test test/board.test.mjs` |
+| What you want to change           | Start here                                        | Focused check                         |
+| --------------------------------- | ------------------------------------------------- | ------------------------------------- |
+| Which code appears at a step      | [Trace parser](trace.ts) and [player](replay.tsx) | `node --test test/trace.test.mjs`     |
+| What a draft asks Pi to do        | [Drafts](model.ts) and [labels](messages.ts)      | `node --test test/workbench.test.mjs` |
+| How a choice changes the decision | [Decision board](board.ts)                        | `node --test test/board.test.mjs`     |
 
 For a bug, add a failing example first. Keep a nearby case that already
 works. For instance, a quoted code block must stay out of the player

@@ -18,7 +18,7 @@ test("the shipped calculator exposes uncertainty and respects weights", () => {
 	assert.doesNotMatch(board, /pi\.send|innerHTML|fetch\(|https?:/);
 });
 test("everyday workflows choose native outputs and keep external actions separate", () => {
-	assert.equal(Object.keys(actions).length, 24);
+	assert.equal(Object.keys(actions).length, 25);
 	for (const key of ["learn", "compare", "plan"]) assert.match(actions[key], /pi\.state/);
 	for (const key of ["write", "brief"]) assert.match(actions[key], /Do not send/);
 	assert.match(actions.challenge, /Do not modify/);

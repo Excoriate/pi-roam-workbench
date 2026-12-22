@@ -51,8 +51,51 @@ test("excerpts and a context map coexist with one sequence, by step number only"
 			const steps = sequence(`${text}\n${sample}`);
 			assert.equal(steps.length, 2);
 			assert.equal(steps[0].sample, undefined);
-			assert.deepEqual(steps[1].sample, { title: "sum.ts:5", code: "return a + b;" });
+			assert.deepEqual(steps[1].sample, { title: "sum.ts:5", language: "ts", code: "return a + b;" });
 		}
+	}
+});
+test("follow one value across source, wire and consumer without guessing the syntax", () => {
+	const trace = fenced("Client->>Transport: retries = 0\nTransport->>Handler: {}\nHandler->>Store: retries = 3");
+	const samples = [
+		["Paso", "client.go:4", "go", 'Retries int `json:"retries,omitempty"`'],
+		["Stap", "body", "json", "{}"],
+		["Étape", "handler.py:8", "python", 'retries = body.get("retries", 3)'],
+	];
+	const text = samples.map(([prefix, title, tag, code], i) =>
+		[`### ${prefix} ${i + 1} — \`\`${title}\`\``, `\`\`\`${tag}`, code, "```"].join("\n"),
+	);
+	const steps = sequence([trace, ...text].join("\n\n"));
+	assert.deepEqual(
+		steps.map((s) => s.sample),
+		samples.map(([, title, language, code]) => ({ title, language, code })),
+	);
+});
+test("translated steps preserve later samples and source spelling across Unicode variants", () => {
+	const read = (heading) => sequence([fenced(valid), `### ${heading}`, code, sample].join("\n\n"));
+	const file = "re\u0301sultat.go";
+	for (const word of ["ÉTAPE", "Étape".normalize("NFD"), "ADIM", "Adım"]) {
+		for (const suffix of [":5", "#L5"]) {
+			const steps = read(`${word}\u00a01 — \`${file}\`${suffix}`);
+			assert.equal(steps[0].sample?.title, file + suffix);
+			assert.equal(steps[1].sample?.title, "sum.ts:5");
+		}
+	}
+	for (const other of ["Setup", "Step 1 — `file` ignored", "`Step` 1", "Step 1 — `file`:5 and more"]) {
+		assert.ok(read(other).every((step) => !step.sample));
+	}
+});
+test("retain punctuation in language tags and reject titles that disguise a step number", () => {
+	for (const language of ["c++", "c#", "objective-c", "hcl", "sql", "rust", "bash", "yaml", "elixir"]) {
+		const steps = sequence(`${fenced(valid)}\n${sample.replace("```ts", `\`\`\`${language}`)}`);
+		assert.equal(steps[1].sample.language, language);
+	}
+	for (const text of [
+		sample.replace("Step 2", "`Step 2`"),
+		sample.replace("Step 2", "Step `2`"),
+		sample.replace("sum.ts:5", "[file](https://example.org)"),
+	]) {
+		assert.equal(sequence(`${fenced(valid)}\n${text}`)[1].sample, undefined);
 	}
 });
 test("no association for duplicate, remote, oversized or unlabelled excerpts", () => {
