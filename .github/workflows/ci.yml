@@ -1,41 +1,41 @@
 name: CI
 on:
-  pull_request:
-  push:
-    branches: [main]
+   pull_request:
+   push:
+      branches: [main]
 permissions:
-  contents: read
+   contents: read
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+   group: ci-${{ github.ref }}
+   cancel-in-progress: true
 jobs:
-  plugin:
-    name: Plugin checks
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .node-version
-          package-manager-cache: false
-      - run: npm ci --ignore-scripts
-      - run: npm exec -- biome check .
-      - run: npm exec -- tsc -p .
-      - run: npm exec -- pi-roam plugin check .
-      - run: npm test
-      - run: npm exec -- playwright install chromium --only-shell
-      - run: node demo/render.mjs --check
-  required:
-    name: CI required
-    needs: [plugin]
-    if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    permissions: {}
-    steps:
-      - env:
-          NEEDS_JSON: ${{ toJSON(needs) }}
-        run: jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$NEEDS_JSON"
+   plugin:
+      name: Plugin checks
+      runs-on: ubuntu-24.04
+      timeout-minutes: 10
+      steps:
+         - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+           with:
+              persist-credentials: false
+         - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+           with:
+              node-version-file: .node-version
+              package-manager-cache: false
+         - run: npm ci --ignore-scripts
+         - run: npm exec -- biome check .
+         - run: npm exec -- tsc -p .
+         - run: npm exec -- pi-roam plugin check .
+         - run: npm test
+         - run: npm exec -- playwright install chromium --only-shell
+         - run: node demo/render.mjs --check
+   required:
+      name: CI required
+      needs: [plugin]
+      if: always()
+      runs-on: ubuntu-24.04
+      timeout-minutes: 2
+      permissions: {}
+      steps:
+         - env:
+              NEEDS_JSON: ${{ toJSON(needs) }}
+           run: jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$NEEDS_JSON"

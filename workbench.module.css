@@ -34,20 +34,6 @@
 	cursor: pointer;
 	font-weight: 550;
 }
-.content button:hover,
-.content button:focus-visible {
-	background: var(--semantic-color-background-fill-ghost-neutral-hover);
-	border-color: var(--semantic-color-border-information);
-}
-.content button:disabled {
-	opacity: 0.45;
-	cursor: default;
-}
-.content button:focus-visible,
-.content input:focus-visible {
-	outline: 2px solid var(--semantic-color-border-information);
-	outline-offset: 1px;
-}
 .content small,
 .note,
 .path,
@@ -82,10 +68,6 @@
 	font-size: 0.84rem;
 	padding-inline: 0.15rem;
 	overflow-wrap: anywhere;
-}
-.tabs button[aria-pressed="true"] {
-	background: var(--semantic-color-background-fill-ghost-neutral-hover);
-	border-color: var(--semantic-color-border-information);
 }
 .grid button {
 	padding: 0.65rem;
@@ -145,14 +127,6 @@
 	border-radius: 0.5rem;
 	border: 1px solid var(--semantic-color-border-secondary);
 	background: transparent;
-}
-.player .start,
-.player button:hover {
-	background: var(--semantic-color-background-fill-ghost-neutral-hover);
-}
-.player button:disabled {
-	opacity: 0.45;
-	cursor: default;
 }
 .trace {
 	margin-block: 0.5rem;
@@ -215,6 +189,18 @@
 	outline: 2px solid var(--semantic-color-border-information);
 	outline-offset: 1px;
 }
+.pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1rem;
+}
+.pair > div {
+	min-width: 0;
+}
+.pair small {
+	display: block;
+	color: var(--semantic-color-text-secondary);
+}
 .sample {
 	margin-bottom: 1rem;
 	border-inline-start: 3px solid var(--semantic-color-border-information);
@@ -261,4 +247,30 @@
 .pathway span {
 	font-size: 1.35rem;
 	padding: 0 0.15rem;
+}
+.content button:hover,
+.content button:focus-visible {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-color: var(--semantic-color-border-information);
+}
+.content button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.content button:focus-visible,
+.content input:focus-visible {
+	outline: 2px solid var(--semantic-color-border-information);
+	outline-offset: 1px;
+}
+.tabs button[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-color: var(--semantic-color-border-information);
+}
+.player .start,
+.player button:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+.player button:disabled {
+	opacity: 0.45;
+	cursor: default;
 }

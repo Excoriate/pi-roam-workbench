@@ -2,10 +2,10 @@ name: Suggest a workflow
 description: Describe the question you still cannot answer.
 labels: [enhancement]
 body:
-  - type: textarea
-    id: task
-    attributes:
-      label: Where did you get stuck?
-      description: Include a small invented example and the step you want to take next.
-    validations:
-      required: true
+   - type: textarea
+     id: task
+     attributes:
+        label: Where did you get stuck?
+        description: Include a small invented example and the step you want to take next.
+     validations:
+        required: true

@@ -6,7 +6,10 @@ import { type Exchange, route, sequence } from "./trace.ts";
 import css from "./workbench.module.css";
 
 export function Walkthrough(props: AnswerFootProps) {
-	const steps = useMemo(() => sequence(props.answer.markdown), [props.answer.markdown]);
+	const steps = useMemo(
+		() => sequence(props.answer.markdown).map((step, i) => ({ ...step, number: i + 1 })),
+		[props.answer.markdown],
+	);
 	return (
 		<>
 			{steps.length > 0 && <Player key={props.answer.key} steps={steps} />}
@@ -15,15 +18,48 @@ export function Walkthrough(props: AnswerFootProps) {
 	);
 }
 
-function Player({ steps }: { steps: Exchange[] }) {
+type Step = Exchange & { number: number };
+
+function Detail({ step, hidden }: { step: Step; hidden: boolean }) {
+	const { t } = useMessages(messages);
+	const { sample } = step;
+	return (
+		<>
+			<div className={css.exchange} dir="auto">
+				{hidden ? t("guess") : step.label}
+			</div>
+			{!hidden && sample && (
+				<div className={css.sample}>
+					<strong>
+						{sample.title && (
+							<>
+								<bdi>{sample.title}</bdi> ·{" "}
+							</>
+						)}
+						{sample.language}
+					</strong>
+					<pre dir="ltr">
+						<code>{sample.code}</code>
+					</pre>
+				</div>
+			)}
+		</>
+	);
+}
+
+function Player({ steps }: { steps: Step[] }) {
 	const { t } = useMessages(messages);
 	const [index, show] = useState(-1);
 	const [predict, setPredict] = useState(false);
 	const [revealed, reveal] = useState(false);
+	const [pinned, setPin] = useState<Step>();
+	const pin = pinned && steps.includes(pinned) ? pinned : undefined;
 	const current = steps[index];
+	const comparing = pin && pin !== current;
 	const path = route(steps);
 	const hidden = predict && !revealed;
 	function visit(step: number) {
+		if (step < 0) setPin(undefined);
 		show(step);
 		reveal(false);
 	}
@@ -39,7 +75,7 @@ function Player({ steps }: { steps: Exchange[] }) {
 							{steps.map((step, n) => (
 								<button
 									type="button"
-									key={`${n}-${step.from}-${step.to}`}
+									key={step.number}
 									aria-current={index === n ? "step" : undefined}
 									aria-label={`${t("step")} ${n + 1} · ${step.from} → ${step.to}`}
 									title={`${step.from} → ${step.to}`}
@@ -49,12 +85,18 @@ function Player({ steps }: { steps: Exchange[] }) {
 								</button>
 							))}
 						</div>
+						{!predict && (
+							<button type="button" onClick={() => setPin(pin ? undefined : current)}>
+								{pin ? `${t("clear")} ${pin.number}` : t("pin")}
+							</button>
+						)}
 						<label>
 							<input
 								type="checkbox"
 								checked={predict}
 								onChange={(e) => {
 									setPredict(e.target.checked);
+									setPin(undefined);
 									reveal(false);
 								}}
 							/>{" "}
@@ -62,7 +104,22 @@ function Player({ steps }: { steps: Exchange[] }) {
 						</label>
 					</div>
 					<div aria-live="polite" aria-atomic="true">
-						{path ? (
+						{pin && !comparing && <div className={css.note}>{t("choose")}</div>}
+						{comparing ? (
+							<div className={css.pair}>
+								{[pin, current].map((step) => (
+									<div key={step.number}>
+										<small>
+											{step === pin ? t("pinned") : t("step")} {step.number}
+										</small>
+										<b dir="ltr">
+											<bdi>{step.from}</bdi> → <bdi>{step.to}</bdi>
+										</b>
+										<Detail step={step} hidden={false} />
+									</div>
+								))}
+							</div>
+						) : path ? (
 							<div className={css.pathway} dir="ltr">
 								{path.map((name, i) => {
 									const next = path[i + 1];
@@ -94,15 +151,7 @@ function Player({ steps }: { steps: Exchange[] }) {
 								</b>
 							</div>
 						)}
-						<div className={css.exchange}>{hidden ? t("guess") : current.label}</div>
-						{!hidden && current.sample && (
-							<div className={css.sample}>
-								{current.sample.title && <strong>{current.sample.title}</strong>}
-								<pre>
-									<code>{current.sample.code}</code>
-								</pre>
-							</div>
-						)}
+						{!comparing && <Detail step={current} hidden={hidden} />}
 					</div>
 					<div className={css.bar}>
 						<button type="button" disabled={index === 0} onClick={() => visit(index - 1)}>

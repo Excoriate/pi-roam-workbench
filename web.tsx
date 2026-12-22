@@ -50,7 +50,7 @@ type Command = { pick: (action: ActionName, task?: string, docs?: Evidence) => v
 const quick = ["build", "debug", "review", "verify", "resume", "handoff"] as const;
 const everyday = ["learn", "compare", "opportunity", "research", "write", "plan", "brief", "challenge"] as const;
 const groups = {
-	visual: ["code", "map", "trace", "layers", "feedback", "change", "simulate", "sketch"],
+	visual: ["code", "contract", "map", "trace", "layers", "feedback", "change", "simulate", "sketch"],
 	everyday,
 	engineering: ["failure", "impact", ...quick],
 } as const;

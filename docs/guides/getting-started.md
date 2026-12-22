@@ -12,6 +12,28 @@ The numbered buttons jump to individual steps. A connected path with three
 to five neighbors shows the active pair in context. More complicated paths
 show the sender and receiver alone.
 
+## Compare the two ends of a contract
+
+Type the example below, choose **Visual → Trace a contract** and send it.
+
+```text
+Why does a retry count of zero turn into three?
+Go encodes this field with encoding/json and sends the body to Python.
+Retries int `json:"retries,omitempty"`
+Python reads the decoded dictionary with body.get("retries", 3).
+Use these excerpts only. Compare zero with one.
+```
+
+Find the step that sends the field. Turn off **Predict first**, choose
+**Pin step** and jump to the step where Python reads it. Go omits the
+zero, so Python sees a missing key and chooses three. A value of one
+survives both boundaries. Check the code on each side before relying on
+the explanation. The language labels come from the answer’s code fences.
+
+The two steps stack in a narrow pane. Pinning compares the steps you
+choose, even when other calls happen in between. **Unpin**, closing the
+player or turning on **Predict first** ends the comparison.
+
 ## When the player stays hidden
 
 The reader looks for a single linear sequence in a lowercase `mermaid`
@@ -25,7 +47,10 @@ To pair a snippet with a message, put a heading like
 language-tagged code fence of at most 12 lines and 1,200 characters.
 The number refers to the message, including returns. Ambiguous headings
 can leave a step without a sample. The reader skips answers over 64,000
-characters. [See a complete example](../../demo/answer.md).
+characters. A single inline code span can name the source. Keep Step and
+the number in plain text. The reader also recognizes Paso, Stap, Étape,
+Passo, Schritt, Krok, Шаг, Adım and Langkah in that position.
+[See a complete example](../../demo/answer.md).
 
 ## Resume work
 

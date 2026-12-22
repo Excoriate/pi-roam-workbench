@@ -104,6 +104,19 @@ test("do not follow task or metadata links or guess a record on read failure", a
 	await assert.rejects(inspect(files, "/a", name, {}), /refused/);
 });
 
+test("contract drafts ask for both endpoints and the distinguishing input without running them", () => {
+	const text = draft("contract");
+	for (const part of [
+		"producer",
+		"consumer",
+		"omitted",
+		"language of my question",
+		"### Step 1",
+		"No edits or execution",
+		"sequenceDiagram",
+	])
+		assert.ok(text.includes(part), part);
+});
 test("code explanations keep source anchors, ordinary resume needs no ledger", () => {
 	assert.match(draft("code"), /### Step 1/);
 	assert.match(draft("code"), /No edits or execution/);

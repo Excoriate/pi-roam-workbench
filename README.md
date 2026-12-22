@@ -1,6 +1,8 @@
-# ![Workbench for Pi Roam · Follow one value through your code](docs/brand/banner.svg)
+# Workbench
 
-[Install](#install) · [Download v1.2.0 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.2.0.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
+![Workbench for Pi Roam · Follow one value through your code](docs/brand/banner.svg)
+
+[Install](#install) · [Download v1.3.0 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.0.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
 
 **Why does a full queue reject the next job?** Workbench turns a
 [Pi Roam](https://pi.dev/roam) answer into a walkthrough. See which layer
@@ -9,8 +11,8 @@ the result. Turn on **Predict first** to hide each answer until you reveal it.
 
 ![Workbench follows a submission from caller to queue, reveals the capacity check and returns status 429](demo/walkthrough.gif)
 
-*The Workbench player rendering a [sample answer](demo/answer.md). The queue
-already holds three jobs when the next one arrives.*
+_The Workbench player rendering a [sample answer](demo/answer.md). The queue
+already holds three jobs when the next one arrives._
 
 ## Install
 
@@ -19,14 +21,14 @@ Roam fetches the plugin from GitHub. You can leave Node and npm out of
 the installation. The ZIP above contains the source for inspection.
 
 ```text
-git:github.com/Excoriate/pi-roam-workbench@v1.2.0
+git:github.com/Excoriate/pi-roam-workbench@v1.3.0
 ```
 
 Check the proposed source and confirm. If you have the Roam CLI on your
 path, the equivalent command is
 
 ```sh
-pi-roam plugin install git:github.com/Excoriate/pi-roam-workbench@v1.2.0
+pi-roam plugin install git:github.com/Excoriate/pi-roam-workbench@v1.3.0
 ```
 
 Tested in the Pi Roam 1.10.0 Mac app and checked against the 1.11.0 SDK.
@@ -50,6 +52,11 @@ Open **Walk through** under the answer. Find the return from the queue.
 Does it send a status code or a boolean? Reveal the exchange. The queue
 returns `false`. The caller turns that decision into `429`.
 
+Turn off **Predict first**, select the boolean and choose **Pin step**.
+Jump to the status code to compare both lines. Try the same move across
+languages with **Visual → Trace a contract** and
+[a Go field that goes missing on its way to Python](docs/guides/getting-started.md#compare-the-two-ends-of-a-contract).
+
 Workbench reads the model's answer. It never runs those excerpts or
 verifies the model’s account of the code. A malformed or branching
 sequence may leave only Roam’s original answer. See the
@@ -57,15 +64,15 @@ sequence may leave only Roam’s original answer. See the
 
 ## Change the question
 
-| If you want to understand… | Choose… |
-| --- | --- |
-| Who owns state and what crosses each boundary | Visual → System map |
-| Which decision a layer hides from its caller | Visual → Peel back layers |
-| What changes if a constraint moves | Visual → What if? |
-| How a retry might amplify a failure | Engineering → Follow a failure |
-| Which consumers depend on a contract | Engineering → Who depends on this? |
-| What remains after a long session | Engineering → Hand off, then Resume with the brief |
-| Where a choice flips as your priorities change | Everyday → Decision board |
+| If you want to understand…                     | Choose…                                            |
+| ---------------------------------------------- | -------------------------------------------------- |
+| Who owns state and what crosses each boundary  | Visual → System map                                |
+| Which decision a layer hides from its caller   | Visual → Peel back layers                          |
+| What changes if a constraint moves             | Visual → What if?                                  |
+| How a retry might amplify a failure            | Engineering → Follow a failure                     |
+| Which consumers depend on a contract           | Engineering → Who depends on this?                 |
+| What remains after a long session              | Engineering → Hand off, then Resume with the brief |
+| Where a choice flips as your priorities change | Everyday → Decision board                          |
 
 Draft actions leave you in control of Send. **Blank canvas** and
 **Decision board** create items in the current session immediately. Anyone with
