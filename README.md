@@ -1,11 +1,11 @@
-# Workbench
+# ![Workbench for Pi Roam · Follow one value through your code](docs/brand/banner.svg)
 
-**Follow one value through your code, right inside [Pi Roam](https://pi.dev/roam).**
+[Install](#install) · [Download v1.2.0 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.2.0.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
 
-Why does a full queue reject the next job? Which layer decides?
-Open **Workbench → Visual → Explain code** to ask Pi for a system map,
-a concrete trace and short excerpts. Then walk the trace in either direction.
-Turn on **Predict first** to hide each result until you reveal it.
+**Why does a full queue reject the next job?** Workbench turns a
+[Pi Roam](https://pi.dev/roam) answer into a walkthrough. See which layer
+owns the decision, follow a single request and read the lines that change
+the result. Turn on **Predict first** to hide each answer until you reveal it.
 
 ![Workbench follows a submission from caller to queue, reveals the capacity check and returns status 429](demo/walkthrough.gif)
 
@@ -15,6 +15,8 @@ already holds three jobs when the next one arrives.*
 ## Install
 
 In a running Pi, open **Plugins → Add plugin** and paste the pinned source.
+Roam fetches the plugin from GitHub. You can leave Node and npm out of
+the installation. The ZIP above contains the source for inspection.
 
 ```text
 git:github.com/Excoriate/pi-roam-workbench@v1.2.0
@@ -27,14 +29,15 @@ path, the equivalent command is
 pi-roam plugin install git:github.com/Excoriate/pi-roam-workbench@v1.2.0
 ```
 
-Workbench is a Pi Roam plugin. The terminal coding agent uses a different
-extension API. The Mac app can install this plugin without a separate CLI.
+Tested in the Pi Roam 1.10.0 Mac app and checked against the 1.11.0 SDK.
+The terminal coding agent uses a different extension API.
 If you have an earlier copy named `stdlib.workbench`, check its origin
 [before switching sources](docs/guides/getting-started.md#switch-sources).
 
 ## Try a boundary case
 
-Paste this into a private Roam message. Choose **Explain code** before sending.
+Paste this into a private Roam message. Open **Workbench** (the grid beside
+the composer), choose **Visual → Explain code**, review the draft and send it.
 
 ```text
 Why does submit(3) reject the next job? Compare submit(2).
@@ -69,6 +72,10 @@ Draft actions leave you in control of Send. **Blank canvas** and
 session access can see them. See [access boundaries](docs/maintainers/security.md).
 
 ## Contribute
+
+Found a step that points to the wrong line?
+[Report it with a small example](https://github.com/Excoriate/pi-roam-workbench/issues/new/choose)
+or [follow the work](https://github.com/users/Excoriate/projects/8).
 
 From the repository root with Node 26.15.1, npm and Just installed, run
 `just install` and `just ci`. See [development](docs/guides/local-development.md)

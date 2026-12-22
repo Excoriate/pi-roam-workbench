@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Workbench</title>
+<rect width="128" height="128" rx="29" fill="#0a1421"/>
+<g transform="translate(13 13)">
+<path d="M12 26 33 76 51 39 69 76 90 26" fill="none" stroke="#61e7c2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="51" cy="39" r="10" fill="#ffb965" stroke="#0a1421" stroke-width="4"/>
+</g>
+</svg>
