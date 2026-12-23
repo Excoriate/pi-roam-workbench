@@ -4,34 +4,14 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { build } from "esbuild";
 import { chromium } from "playwright";
+import { bundle } from "./bundle.mjs";
 
 const output = await mkdtemp(join(tmpdir(), "workbench-demo-"));
 const markdown = await readFile("demo/answer.md", "utf8");
 const frames = [];
 try {
-	await build({
-		entryPoints: ["src/index.ts"],
-		define: { sampleAnswer: "globalThis.sampleAnswer" },
-		bundle: true,
-		jsx: "automatic",
-		outfile: join(output, "player.js"),
-		plugins: [
-			{
-				name: "translations",
-				setup(b) {
-					b.onResolve({ filter: /^@earendil-works\/pi-roam\/v1(\/web)?$/ }, ({ path }) => ({
-						path,
-						namespace: "demo",
-					}));
-					b.onLoad({ filter: /.*/, namespace: "demo" }, () => ({
-						contents: "export const plugin=()=>({messages:m=>m});export const useMessages=m=>({t:k=>m.en[k]});",
-					}));
-				},
-			},
-		],
-	});
+	await bundle(output);
 	const browser = await chromium.launch();
 	try {
 		const page = await browser.newPage({ viewport: { width: 980, height: 572 }, offline: true });

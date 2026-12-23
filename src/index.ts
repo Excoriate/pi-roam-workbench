@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { Walkthrough } from "../replay.tsx";
 
 declare const sampleAnswer: string;
-const target = document.querySelector("main");
+const target = document.querySelector("[data-player]");
 if (!target) throw new Error("Missing demo frame");
 createRoot(target).render(
 	createElement(Walkthrough, {

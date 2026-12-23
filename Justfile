@@ -4,6 +4,7 @@ ci: lint
     npm test
     node demo/render.mjs --check
     npm exec -- tsc -p .
+    just site
 
 lint:
     npm exec -- biome check .
@@ -14,3 +15,8 @@ install:
 
 demo:
     npm run demo
+
+# Build and test the public site at the GitHub project path.
+site:
+    node site/build.mjs
+    node site/check.mjs

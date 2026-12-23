@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="384" viewBox="0 0 544 384">
+  <title>One request crosses three layers</title>
+  <defs>
+    <linearGradient id="glass" x2=".28" y2="1">
+      <stop stop-color="#215166"/><stop offset="1" stop-color="#0e2339"/>
+    </linearGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1" fill="#92becf" opacity=".34"/>
+    </pattern>
+    <g id="layer" stroke-width="1.7">
+      <path d="M-148 0v9q0 5 9 9L-13 76q13 6 26 0l126-58q9-4 9-9V0" fill="#0a1421"/>
+      <path d="m-139-8 126-58q13-6 26 0L139-8q18 8 0 16L13 66q-13 6-26 0L-139 8q-18-8 0-16Z" fill="url(#glass)"/>
+      <path d="m-110-4 101-47q9-4 18 0L110-4q9 4 0 8L9 51q-9 4-18 0L-110 4q-9-4 0-8Z" opacity=".36" fill="none"/>
+    </g>
+    <g id="node" stroke="#ffbf70" stroke-width="2.5">
+      <circle r="7" fill="#0a1421"/><circle r="2" fill="#ffbf70"/>
+    </g>
+  </defs>
+  <rect x="22" y="12" width="522" height="360" fill="url(#grid)"/>
+  <g transform="translate(255 192)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#61859f" stroke-width="1.5" opacity=".8" stroke-dasharray="3 7">
+      <path d="M-148-98v190M148-98V92M0-175v350M-202-98 218 101M-202 98 218-101"/>
+    </g>
+    <use href="#layer" y="88" stroke="#8baefb"/>
+    <path d="M-63 96 0 125l63-29" stroke="#8baefb" stroke-width="4"/>
+    <use href="#layer" stroke="#89c3e6"/>
+    <path d="M-35 22 0 38l54-25M-12 21l12 6 32-15" stroke="#9cdaf9" stroke-width="4"/>
+    <use href="#layer" y="-88" stroke="#61e7c2"/>
+    <path d="m-26-105-36 17 36 17M26-71l36-17-36-17M-11-66l22-44" stroke="#90f7d8" stroke-width="6"/>
+    <path d="M-220-126l83 38V0l54 25v89l83 38 139-64V0l94-43m-13-5 14 5-6 13" stroke="#ffbf70" stroke-width="3.5"/>
+    <use href="#node" x="-220" y="-126"/><use href="#node" x="-137" y="-88"/>
+    <use href="#node" x="-137"/><use href="#node" x="-83" y="25"/>
+    <use href="#node" x="-83" y="114"/><use href="#node" y="152"/>
+    <use href="#node" x="139" y="88"/><use href="#node" x="139"/>
+    <g stroke-width="1.5">
+      <path d="M122-109l58-27h20" stroke="#61e7c2"/>
+      <path d="M-152 13l-28 14h-54" stroke="#a3d8fb"/>
+      <path d="M106 119l45 21h41" stroke="#8baefb"/>
+    </g>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="17" font-weight="bold">
+      <text x="206" y="-131" fill="#80f2d0">Caller</text>
+      <text x="-234" y="51" fill="#b7e5ff">Submit</text>
+      <text x="198" y="145" fill="#a9c5ff">Queue</text>
+      <text x="-219" y="-145" fill="#ffbf70">submit(3)</text>
+    </g>
+  </g>
+</svg>
