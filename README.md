@@ -2,7 +2,7 @@
 
 ![Workbench for Pi Roam · Follow one value through your code](docs/brand/banner.svg)
 
-[Try the interactive demo](https://excoriate.github.io/pi-roam-workbench/#demo) · [Install](#install) · [Download v1.3.1 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.1.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
+[Try the interactive demo](https://excoriate.github.io/pi-roam-workbench/#demo) · [Docs](https://excoriate.github.io/pi-roam-workbench/docs/) · [Install](#install) · [Download v1.3.1 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.1.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
 
 **Why does a full queue reject the next job?** Workbench turns a
 [Pi Roam](https://docs.earendil.com/pi/latest/roam) answer into a walkthrough. See which layer
@@ -18,7 +18,7 @@ already holds three jobs when the next one arrives._
 
 As the owner of a running Pi, open **Plugins → Add plugin** and paste this source.
 Roam fetches the plugin from GitHub. You can leave Node and npm out of
-the installation. The ZIP above contains the source for inspection.
+the installation. The [source ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.1.zip) is available for inspection.
 
 ```text
 git:github.com/Excoriate/pi-roam-workbench@v1.3.1
@@ -66,6 +66,8 @@ sequence may leave only Roam’s original answer. See the
 [walkthrough format and troubleshooting](docs/guides/getting-started.md).
 
 ## Change the question
+
+[Browse all actions](docs/guides/actions.md) · [Settings and controls](docs/guides/configuration.md) · [All guides](docs/README.md)
 
 | If you want to understand…                     | Choose…                                            |
 | ---------------------------------------------- | -------------------------------------------------- |

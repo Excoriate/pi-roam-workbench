@@ -46,10 +46,39 @@ player or turning on **Predict first** ends the comparison.
 ## When the player stays hidden
 
 The reader looks for a single linear sequence in a lowercase `mermaid`
-fence. A separate flowchart and ordinary code fences are fine. Use short
-identifiers, optional `participant A as Name` declarations, and 2–24
-messages in the forms `A->>B: input` and `B-->>A: output`. Ask Pi to
-trace one input without branches, notes, loops or semicolons.
+fence in the answer, outside quotes and lists. A separate flowchart and
+ordinary code fences are fine. Close every fence. Ask Pi for one input
+and 2–24 messages, including returns. Here’s a complete answer you can
+ask Pi to reproduce. It pairs the call and its return with the source.
+
+````text
+```mermaid
+sequenceDiagram
+participant Job_API as Job API
+Job_API->>Queue: queue(3)
+Queue-->>Job_API: false
+```
+
+### Step 1 — submit.ts
+
+```ts
+const accepted = queue(3);
+```
+
+### Step 2 — queue.ts
+
+```ts
+return n < 3;
+```
+
+With three slots occupied, the comparison returns false.
+````
+
+Use ASCII letters, digits and underscores for identifiers. Replace
+`Job-API` with `Job_API`. Declare participants once, before the messages.
+Limit each line to 240 characters. Leave branches, notes, loops,
+HTML tags and semicolons out of the sequence. Keep the entire answer
+within 64,000 characters.
 
 ## When the steps appear without code
 
@@ -58,8 +87,7 @@ search for snippets. To pair a snippet with a message, put a heading like
 `### Step 2 — queue.ts` after the sequence. Follow it directly with a
 language-tagged code fence of at most 12 lines and 1,200 characters.
 The number refers to the message, including returns. Ambiguous headings
-can leave a step without a sample. The reader skips answers over 64,000
-characters. Keep Step and the number in plain text. Use inline code for
+can leave a step without a sample. Keep Step and the number in plain text. Use inline code for
 a symbol and its value, as in `` ### Step 3 — `retries` returns `3` ``.
 Put further explanation below the snippet.
 The reader also recognizes Paso, Stap, Étape,

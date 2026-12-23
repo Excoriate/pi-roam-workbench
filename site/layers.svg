@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="544" height="384" viewBox="0 0 544 384">
-  <title>One request crosses three layers</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="figure" role="img" aria-labelledby="flow-title" width="544" height="384" viewBox="0 0 544 384">
+  <title id="flow-title">The caller sends submit(3) to the handler, which asks the queue whether it can accept another job.</title>
   <defs>
     <linearGradient id="glass" x2=".28" y2="1">
       <stop stop-color="#215166"/><stop offset="1" stop-color="#0e2339"/>
@@ -21,17 +21,25 @@
     <g stroke="#61859f" stroke-width="1.5" opacity=".8" stroke-dasharray="3 7">
       <path d="M-148-98v190M148-98V92M0-175v350M-202-98 218 101M-202 98 218-101"/>
     </g>
-    <use href="#layer" y="88" stroke="#8baefb"/>
+    <use class="queue" href="#layer" y="88" stroke="#8baefb"/>
     <path d="M-63 96 0 125l63-29" stroke="#8baefb" stroke-width="4"/>
-    <use href="#layer" stroke="#89c3e6"/>
+    <use class="submit" href="#layer" stroke="#89c3e6"/>
     <path d="M-35 22 0 38l54-25M-12 21l12 6 32-15" stroke="#9cdaf9" stroke-width="4"/>
-    <use href="#layer" y="-88" stroke="#61e7c2"/>
+    <use class="caller" href="#layer" y="-88" stroke="#61e7c2"/>
     <path d="m-26-105-36 17 36 17M26-71l36-17-36-17M-11-66l22-44" stroke="#90f7d8" stroke-width="6"/>
     <path d="M-220-126l83 38V0l54 25v89l83 38 139-64V0l94-43m-13-5 14 5-6 13" stroke="#ffbf70" stroke-width="3.5"/>
     <use href="#node" x="-220" y="-126"/><use href="#node" x="-137" y="-88"/>
     <use href="#node" x="-137"/><use href="#node" x="-83" y="25"/>
     <use href="#node" x="-83" y="114"/><use href="#node" y="152"/>
     <use href="#node" x="139" y="88"/><use href="#node" x="139"/>
+    <g class="signal" aria-hidden="true">
+      <path id="wire" d="M-220-126l83 38V0l54 25v89l83 38 139-64V0l94-43" stroke="none"/>
+      <g class="packet">
+        <circle r="23" fill="#ffb043" opacity=".14"/>
+        <circle r="13" fill="#ffbc5f" opacity=".32"/>
+        <circle r="7" fill="#fff3cd" stroke="#ffa840" stroke-width="3"/>
+      </g>
+    </g>
     <g stroke-width="1.5">
       <path d="M122-109l58-27h20" stroke="#61e7c2"/>
       <path d="M-152 13l-28 14h-54" stroke="#a3d8fb"/>

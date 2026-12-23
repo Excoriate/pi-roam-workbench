@@ -1,5 +1,8 @@
 # Access boundaries
 
+For privacy, try Workbench in a private session first. Check who can
+access the session before you create a canvas or decision board.
+
 Workbench runs in the Roam web interface. Install only reviewed code.
 The host supplies the UI, conversation, workspace and file APIs. A plugin
 runs with real access to its host. The following limits describe this code.

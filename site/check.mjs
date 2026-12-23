@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { readdir, readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname } from "node:path";
+import { extname, join, relative, sep } from "node:path";
 import { chromium } from "playwright";
+import { checkGuides, checkMotion, routes } from "./check-guides.mjs";
 
 const directory = "node_modules/.cache/workbench-site";
 const prefix = "/pi-roam-workbench/";
@@ -12,7 +13,11 @@ const files = [
 	"site.css",
 	"site.js",
 	"mark.svg",
-	"layers.svg",
+	"copy.js",
+	"docs.css",
+	"docs.js",
+	"search-index.js",
+	...routes.map((route) => `${route}index.html`),
 	"player.css",
 	"player.js",
 	"preview.png",
@@ -28,12 +33,18 @@ const types = {
 	".png": "image/png",
 	".txt": "text/plain; charset=utf-8",
 };
-const entries = await readdir(directory, { withFileTypes: true });
-assert.deepEqual(entries.map((entry) => entry.name).sort(), files.sort());
-assert.ok(entries.every((entry) => entry.isFile()));
+const entries = await readdir(directory, { withFileTypes: true, recursive: true });
+assert.deepEqual(
+	entries
+		.filter((entry) => entry.isFile())
+		.map((entry) => relative(directory, join(entry.parentPath, entry.name)).split(sep).join("/"))
+		.sort(),
+	files.sort(),
+);
+assert.ok(entries.every((entry) => entry.isDirectory() || entry.isFile()));
 const server = createServer(async (req, res) => {
 	const path = new URL(req.url, "http://localhost").pathname;
-	const name = path.slice(prefix.length) || "index.html";
+	const name = path.slice(prefix.length) + (path.endsWith("/") ? "index.html" : "");
 	if (!path.startsWith(prefix) || !files.includes(name)) return res.writeHead(404).end();
 	res.setHeader("Content-Type", types[extname(name)]);
 	res.end(await readFile(`${directory}/${name}`));
@@ -130,18 +141,35 @@ try {
 	const guide = await readFile("docs/guides/getting-started.md", "utf8");
 	const ref = process.env.GITHUB_SHA ?? "main";
 	const link = page.locator('#help a[href$="#when-the-steps-appear-without-code"]');
-	assert.equal(
-		await link.getAttribute("href"),
-		`https://github.com/Excoriate/pi-roam-workbench/blob/${ref}/docs/guides/getting-started.md#when-the-steps-appear-without-code`,
-	);
+	assert.equal(await link.getAttribute("href"), "docs/walkthroughs/#when-the-steps-appear-without-code");
 	const recovery = guide.split("## When the steps appear without code")[1]?.split("\n## ")[0];
 	assert.ok(recovery?.includes("### Step 2 — queue.ts"));
+	await page.locator("#help summary").click();
+	await page.locator('a[href="#help"]').click();
+	await page.locator("#help[open]").waitFor();
+	await checkMotion(page);
+	await checkGuides(page, url, source, ref);
 	assert.deepEqual(errors, []);
 	const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
 	await plain.goto(`${url}#install`);
 	assert.equal(await plain.locator("#source").innerText(), source);
 	assert.ok(await plain.locator("[data-copy]").first().isHidden());
 	assert.match(await plain.locator("[data-player]").innerText(), /429/);
+	assert.ok(await plain.locator(".transport").isHidden());
+	await plain.goto(`${url}docs/`);
+	assert.equal(await plain.locator("#sample-1").textContent(), source);
+	await plain.locator(".compact summary").click();
+	await plain.locator(".compact").getByRole("link", { name: "Install", exact: true }).click();
+	await plain.locator("#install").click({ trial: true });
+	await plain.locator(".compact").getByRole("link", { name: "All actions" }).click();
+	await plain.locator("article table").first().waitFor();
+	const interrupted = await browser.newPage();
+	await interrupted.route("**/search-index.js", (route) => route.abort());
+	await interrupted.goto(`${url}docs/configuration/`);
+	await interrupted.keyboard.press("/");
+	assert.ok(await interrupted.locator("#search").isHidden());
+	assert.ok(await interrupted.locator("dialog").isHidden());
+	await interrupted.locator("aside a[aria-current]").waitFor();
 	console.log(
 		`Passed: ${url} at ${process.env.GITHUB_SHA ?? "local"} · player, keyboard, copy payloads, help, narrow screens and static install.`,
 	);

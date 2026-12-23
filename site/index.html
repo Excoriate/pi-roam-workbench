@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="player.css">
   <link rel="stylesheet" href="site.css">
   <script defer src="player.js"></script>
+  <script defer src="copy.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -29,7 +30,8 @@
       <a class="brand" href="./"><img src="mark.svg" alt="" width="44" height="44">Workbench</a>
       <a href="#demo">Demo</a>
       <a href="#install">Install</a>
-      <a class="guide" href="#guide">Guide</a>
+      <a href="docs/">Docs</a>
+      <a class="guide" href="docs/contributing/">Contribute</a>
       <a href="{{repo}}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -45,7 +47,19 @@
             <a href="#install">Install in Roam <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <img class="figure" src="layers.svg" width="544" height="384" alt="The caller sends submit(3) to the handler. The handler asks the queue whether it can accept another job.">
+        <div class="diagram">
+          {{layers}}
+          <div class="transport" hidden>
+            <button type="button" aria-label="Pause animation" title="Pause animation">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path class="pause-icon" d="M4 3v10M12 3v10" stroke="currentColor" stroke-width="3"/>
+                <path class="play-icon" d="M3 2v12l11-6Z" fill="currentColor"/>
+              </svg>
+            </button>
+            <span class="phase"></span>
+            <span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
       </div>
     </div>
     <section id="demo" class="wrap split">
@@ -81,7 +95,7 @@
             <h3>Choose Plugins → Add plugin</h3>
             <p>Paste this source and choose <strong>Look up</strong>. Check the repository and version. If Roam offers to turn on other plugins, review the checked boxes before choosing <strong>Install</strong>.</p>
             <div class="copy"><code id="source">{{source}}</code><button type="button" data-copy="source" hidden>Copy source</button></div>
-            <p class="muted">Already have <code>stdlib.workbench</code>? <a href="{{guide}}#switch-sources">Check who manages it</a> before replacing anything.</p>
+            <p class="muted">Already have <code>stdlib.workbench</code>? <a href="docs/walkthroughs/#switch-sources">Check who manages it</a> before replacing anything.</p>
           </li>
           <li>
             <h3>Find the Workbench grid beside the composer</h3>
@@ -101,7 +115,8 @@
         <div class="eyebrow">Field guide</div>
         <h2>Change the question</h2>
         <p>Map the queue example, follow a missing field across languages or trace a retry in your own logs.</p>
-        <a href="{{guide}}">Read the guide ↗</a>
+        <a href="docs/actions/">Browse all actions →</a><br>
+        <a href="docs/configuration/">Explore settings and controls →</a>
       </div>
       <div class="topics">
         <details>
@@ -110,7 +125,7 @@
         </details>
         <details>
           <summary>Why does zero become three between Go and Python?</summary>
-          <p>Try <strong>Visual → Trace a contract</strong> with <a href="{{guide}}#compare-the-two-ends-of-a-contract">the retry example</a>. Pin the Go field, then jump to the Python default. Look for the difference between sending zero and omitting the field.</p>
+          <p>Try <strong>Visual → Trace a contract</strong> with <a href="docs/walkthroughs/#compare-the-two-ends-of-a-contract">the retry example</a>. Pin the Go field, then jump to the Python default. Look for the difference between sending zero and omitting the field.</p>
         </details>
         <details>
           <summary>Could a retry make the failure worse?</summary>
@@ -118,12 +133,12 @@
         </details>
         <details id="help">
           <summary>Why is the player or a snippet missing?</summary>
-          <p><strong>No player?</strong> Ask for one linear Mermaid sequence with 2–24 messages, no branches or loops. <a href="{{guide}}#when-the-player-stays-hidden">Check the sequence format.</a></p>
-          <p><strong>No code?</strong> Use one numbered Step heading per message, counting returns too. Put the language-tagged code block directly below it. <a href="{{guide}}#when-the-steps-appear-without-code">Check the heading and snippet format.</a></p>
+          <p><strong>No player?</strong> Ask for one linear Mermaid sequence with 2–24 messages, no branches or loops. <a href="docs/walkthroughs/#when-the-player-stays-hidden">Check the sequence format.</a></p>
+          <p><strong>No code?</strong> Use one numbered Step heading per message, counting returns too. Put the language-tagged code block directly below it. <a href="docs/walkthroughs/#when-the-steps-appear-without-code">Check the heading and snippet format.</a></p>
         </details>
         <details>
           <summary>What happens before I press Send?</summary>
-          <p>Draft actions insert editable text. <strong>Blank canvas</strong> and <strong>Decision board</strong> create items immediately. Anyone with session access can see them. <a href="{{repo}}/blob/{{tag}}/docs/maintainers/security.md">Review what Workbench can access.</a></p>
+          <p>Draft actions insert editable text. <strong>Blank canvas</strong> and <strong>Decision board</strong> create items immediately. Anyone with session access can see them. <a href="docs/access/">Review what Workbench can access.</a></p>
         </details>
       </div>
     </section>
@@ -131,7 +146,8 @@
   <footer>
     <div class="wrap">
       <span class="brand"><img src="mark.svg" alt="" width="36" height="36">Workbench</span>
-      <a href="{{repo}}/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="docs/contributing/">Contribute</a>
+      <a href="docs/">Docs</a>
       <a href="{{repo}}/issues">Issues</a>
       <a href="{{repo}}/archive/refs/tags/{{tag}}.zip">Source ZIP</a>
       <a href="licenses.txt">Licenses</a>

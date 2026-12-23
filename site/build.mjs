@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { bundle } from "../demo/bundle.mjs";
+import { buildDocs } from "./docs.mjs";
 
 const read = (path) => readFile(path, "utf8");
 const { version } = JSON.parse(await read("plugin.json"));
@@ -15,13 +16,13 @@ const source = `git:github.com/Excoriate/pi-roam-workbench@${tag}`;
 const revision = process.env.GITHUB_SHA ?? "local";
 assert.match(revision, /^(local|[0-9a-f]{40})$/);
 // Retained sites must keep pointing to their own install instructions during release prep.
-const guide = `${repo}/blob/${revision === "local" ? "main" : revision}/docs/guides/getting-started.md`;
+const ref = revision === "local" ? "main" : revision;
 const readme = await read("README.md");
 const [install, question] = [...readme.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g)].map((match) => match[1]);
 assert.equal(install, source);
 assert.ok(question?.includes("submit(3)"));
 const prompt = question.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-const values = { repo, tag, source, guide, revision, prompt };
+const values = { repo, tag, source, revision, prompt, layers: await read("site/layers.svg") };
 const html = (await read("site/index.html")).replace(/\{\{(\w+)\}\}/g, (_, key) => {
 	assert.ok(Object.hasOwn(values, key), key);
 	return values[key];
@@ -29,7 +30,9 @@ const html = (await read("site/index.html")).replace(/\{\{(\w+)\}\}/g, (_, key) 
 const out = "node_modules/.cache/workbench-site";
 await mkdir(out, { recursive: true });
 await writeFile(`${out}/index.html`, html);
-for (const file of ["site.css", "site.js", "layers.svg"]) await copyFile(`site/${file}`, `${out}/${file}`);
+await buildDocs({ out, repo, ref, revision, tag, readme });
+for (const file of ["site.css", "site.js", "copy.js", "docs.css", "docs.js"])
+	await copyFile(`site/${file}`, `${out}/${file}`);
 await copyFile("docs/brand/mark.svg", `${out}/mark.svg`);
 const fonts = "node_modules/@earendil-works/elanor-fonts";
 await copyFile(`${fonts}/files/NiphraSans-latin.woff2`, `${out}/sans.woff2`);
@@ -51,6 +54,7 @@ try {
 	const page = await browser.newPage({
 		viewport: { width: 1200, height: 630 },
 		offline: true,
+		reducedMotion: "reduce",
 	});
 	page.setDefaultTimeout(5000);
 	await page.goto(pathToFileURL(resolve(out, "index.html")).href);
