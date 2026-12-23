@@ -2,7 +2,7 @@
 
 ![Workbench for Pi Roam · Follow one value through your code](docs/brand/banner.svg)
 
-[Install](#install) · [Download v1.3.0 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.0.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
+[Install](#install) · [Download v1.3.1 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.1.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
 
 **Why does a full queue reject the next job?** Workbench turns a
 [Pi Roam](https://pi.dev/roam) answer into a walkthrough. See which layer
@@ -21,14 +21,14 @@ Roam fetches the plugin from GitHub. You can leave Node and npm out of
 the installation. The ZIP above contains the source for inspection.
 
 ```text
-git:github.com/Excoriate/pi-roam-workbench@v1.3.0
+git:github.com/Excoriate/pi-roam-workbench@v1.3.1
 ```
 
 Check the proposed source and confirm. If you have the Roam CLI on your
 path, the equivalent command is
 
 ```sh
-pi-roam plugin install git:github.com/Excoriate/pi-roam-workbench@v1.3.0
+pi-roam plugin install git:github.com/Excoriate/pi-roam-workbench@v1.3.1
 ```
 
 Tested in the Pi Roam 1.10.0 Mac app and checked against the 1.11.0 SDK.

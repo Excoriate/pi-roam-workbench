@@ -1,5 +1,10 @@
 # Workbench
 
+## [1.3.1]
+
+Return steps now keep their snippets when the heading uses inline code
+for both a symbol and its value. Later steps keep their own snippets too.
+
 ## [1.3.0]
 
 Pin a step and compare two exchanges in the same answer. Trace a field

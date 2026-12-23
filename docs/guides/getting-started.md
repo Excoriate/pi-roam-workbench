@@ -47,8 +47,10 @@ To pair a snippet with a message, put a heading like
 language-tagged code fence of at most 12 lines and 1,200 characters.
 The number refers to the message, including returns. Ambiguous headings
 can leave a step without a sample. The reader skips answers over 64,000
-characters. A single inline code span can name the source. Keep Step and
-the number in plain text. The reader also recognizes Paso, Stap, Étape,
+characters. Keep Step and the number in plain text. Use inline code for
+a symbol and its value, as in `` ### Step 3 — `retries` returns `3` ``.
+Put further explanation below the snippet.
+The reader also recognizes Paso, Stap, Étape,
 Passo, Schritt, Krok, Шаг, Adım and Langkah in that position.
 [See a complete example](../../demo/answer.md).
 

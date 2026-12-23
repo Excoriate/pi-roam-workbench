@@ -4,17 +4,23 @@ import { githubTags, parse } from "@earendil-works/elanor-markdown/core";
 type Sample = { title: string; language: string; code: string };
 export type Exchange = { from: string; to: string; label: string; sample?: Sample };
 
-// Keep the step number in plain text. A single inline source reference may follow it.
+// The step number must be plain text. A caption can name both a symbol and its value in code.
 function stepHeading(block: ReturnType<typeof parse>[number]) {
 	if (block.type !== "heading" || block.depth !== 3) return;
-	const [prefix, ref, suffix] = block.children;
-	if (prefix?.type !== "text" || block.children.length > 3) return;
-	// A heading may name the language before the symbol, as in "Step 1 — Go · `Count`".
-	if (ref && (ref.type !== "inlineCode" || !/\d\p{Zs}[—–-]\p{Zs}/u.test(prefix.value))) return;
-	if (suffix && (suffix.type !== "text" || !/^(?:#L|:)[1-9]\d{0,7}$/.test(suffix.value))) return;
+	const [prefix, ...caption] = block.children;
+	if (prefix?.type !== "text") return;
+	if (caption.length && (caption[0]?.type !== "inlineCode" || !/\d\p{Zs}[—–-]\p{Zs}/u.test(prefix.value))) return;
 	// Normalize the step word only. File names and code must stay byte-for-byte as supplied by Roam.
-	const text =
-		prefix.value.replace(/^\S+/u, (word) => word.normalize("NFC")) + (ref?.code ?? "") + (suffix?.value ?? "");
+	let text = prefix.value.replace(/^\S+/u, (word) => word.normalize("NFC"));
+	for (const [index, part] of caption.entries()) {
+		if (part.type === "inlineCode") {
+			text += part.code;
+		} else if (part.type === "text") {
+			// After the last span allow a line reference or ending punctuation, never more prose.
+			if (index === caption.length - 1 && !/^(?:[.!?。！？]|(?:#L|:)[1-9]\d{0,7})$/.test(part.value)) return;
+			text += part.value;
+		} else return;
+	}
 	return /^(?:Step|Paso|Stap|Étape|Passo|Schritt|Krok|Шаг|Ad[ıI]m|Langkah)\p{Zs}([1-9]\d?)(?:\p{Zs}[—–-]\p{Zs}(.{1,140}))?$/iu.exec(
 		text,
 	);

@@ -102,6 +102,34 @@ test("a language before an inline symbol preserves the exact snippets on either 
 		],
 	);
 });
+test("inline source and value in a return heading keep both its snippet and the next step", () => {
+	const trace = fenced("A->>B: submit(0)\nB->>C: retries(0)\nC-->>B: 3\nB->>D: queue(3)");
+	const next = "### Step 4 — `queue(3)`\n```ts\nreturn queue(retries(n));\n```";
+	const read = (heading) => sequence([trace, `### ${heading}`, "```ts\nreturn n || 3;\n```", next].join("\n\n"));
+	for (const [heading, title] of [
+		["Step 3 — `retries` returns `3`", "retries returns 3"],
+		["Step 3 — `retries` returns `3`.", "retries returns 3."],
+		["Paso 3 — TS · `retries` devuelve `3`", "TS · retries devuelve 3"],
+	]) {
+		assert.deepEqual(
+			read(heading).map((step) => step.sample),
+			[
+				undefined,
+				undefined,
+				{ title, language: "ts", code: "return n || 3;" },
+				{ title: "queue(3)", language: "ts", code: "return queue(retries(n));" },
+			],
+		);
+	}
+	for (const heading of [
+		"Step `3` — `retries` returns `3`",
+		"Step 3 — `retries` [returns](https://example.org) `3`",
+		"Step 3 — `retries` returns `3` ignored",
+		`Step 3 — \`retries\` returns \`${"3".repeat(140)}\``,
+	]) {
+		assert.ok(read(heading).every((step) => !step.sample));
+	}
+});
 test("retain punctuation in language tags and reject titles that disguise a step number", () => {
 	for (const language of ["c++", "c#", "objective-c", "hcl", "sql", "rust", "bash", "yaml", "elixir"]) {
 		const steps = sequence(`${fenced(valid)}\n${sample.replace("```ts", `\`\`\`${language}`)}`);
