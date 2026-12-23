@@ -45,11 +45,19 @@ Run `just site` after `just install`. It builds the page in `node_modules/.cache
 makes the social preview with Chromium and tests it over HTTP at
 `/pi-roam-workbench/`. To inspect it locally, run
 `python3 -m http.server 8000 --bind 127.0.0.1 --directory node_modules/.cache/workbench-site`
-and open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C.
+and open `http://127.0.0.1:8000/`. Stop the server with Ctrl+C.
 
 Change the page in `site/index.html` and `site/site.css`. The build takes
 the install source and example question from the README and checks the
 version against both manifests. The page and GIF use the same player and
 [fixed answer](../../demo/answer.md). The site starts with the player open.
+The docs come from Markdown. Edit the [guide](../README.md) or its linked
+source. Register new pages in `site/docs.mjs` and the route list in
+`site/check-guides.mjs`. Search runs locally. The build uses the copy of Marked
+in the SDK dependency tree. Verify that import after a lockfile change.
+
 Check the phone layout, keyboard focus, code comparison and preview image.
+Pause the request animation, then try the system setting for reduced motion.
+Search for a new heading and open the result. With JavaScript off, make
+sure the menus, code examples and instructions still work.
 See [how publication works](../maintainers/release-process.md#publish-the-website).
