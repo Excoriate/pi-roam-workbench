@@ -35,6 +35,11 @@ export async function checkMotion(page) {
 	assert.equal(await packet.getAttribute("transform"), stopped);
 	await page.getByRole("button", { name: "Play animation" }).click();
 	await moved(stopped);
+	// Preserve the question for visitors who watch a full loop before trying Predict first.
+	for (const step of [1, 2, 3, 0]) {
+		await page.locator(`[data-step="${step}"]`).waitFor();
+		assert.doesNotMatch(await page.locator(".phase").innerText(), /false|429/i);
+	}
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await pause.waitFor({ state: "hidden" });
 	assert.ok(await packet.isHidden());
