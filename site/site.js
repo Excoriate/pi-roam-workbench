@@ -27,7 +27,12 @@ const toggle = transport.querySelector("button");
 const packet = diagram.querySelector(".packet");
 const wire = diagram.querySelector("#wire");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const phases = ["Caller sends a request", "Submit asks the queue", "Queue returns false", "Submit returns 429"];
+const phases = [
+	"Caller sends a request",
+	"Submit asks the queue",
+	"Queue sends its decision",
+	"Submit returns a status",
+];
 const points = [0, 0.235, 0.549, 0.865, 1];
 const length = wire.getTotalLength();
 let elapsed = 0;
