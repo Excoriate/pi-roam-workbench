@@ -1,13 +1,14 @@
 name: CI
 on:
    pull_request:
+   workflow_dispatch:
    push:
       branches: [main]
 permissions:
    contents: read
 concurrency:
    group: ci-${{ github.ref }}
-   cancel-in-progress: true
+   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
    plugin:
       name: Plugin checks
@@ -28,6 +29,12 @@ jobs:
          - run: npm test
          - run: npm exec -- playwright install chromium --only-shell
          - run: node demo/render.mjs --check
+         - run: node site/build.mjs
+         - run: node site/check.mjs
+         - if: github.repository == 'Excoriate/pi-roam-workbench' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+           uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+           with:
+              path: node_modules/.cache/workbench-site
    required:
       name: CI required
       needs: [plugin]
@@ -39,3 +46,46 @@ jobs:
          - env:
               NEEDS_JSON: ${{ toJSON(needs) }}
            run: jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$NEEDS_JSON"
+   pages:
+      name: Publish the released player
+      if: github.repository == 'Excoriate/pi-roam-workbench' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      needs: required
+      runs-on: ubuntu-24.04
+      timeout-minutes: 10
+      environment:
+         name: github-pages
+         url: ${{ steps.deploy.outputs.page_url }}
+      permissions:
+         contents: read
+         pages: write
+         id-token: write
+      steps:
+         - name: Match the current main build to the latest stable release
+           id: release
+           env:
+              GH_TOKEN: ${{ github.token }}
+           shell: bash
+           run: |
+              set -euo pipefail
+              repo="repos/$GITHUB_REPOSITORY"
+              tag=$(gh api "$repo/releases/latest" --jq 'select(.immutable and (.prerelease | not)) | .tag_name')
+              [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+              # Only the standalone shell, checks and docs may differ from the installed plugin.
+              snapshot() {
+                gh api "$repo/git/trees/$1?recursive=1" | jq -eS '
+                  select(.truncated == false) | [.tree[] | select(.type == "blob") |
+                  select(.path | test("^[^/]+[.](ts|tsx|css)$|^(plugin|package|package-lock)[.]json$|^demo/answer[.]md$")) |
+                  {path,sha}] | select(length > 0)'
+              }
+              snapshot "$tag" > release.json
+              snapshot "$GITHUB_SHA" > site.json
+              head=$(gh api "$repo/branches/main" --jq .commit.sha)
+              if [[ "$head" != "$GITHUB_SHA" ]] || ! cmp -s release.json site.json; then
+                echo "Keeping the existing site. Run CI on main after verifying the new release." >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+         - name: Deploy the tested site
+           id: deploy
+           if: steps.release.outputs.publish == 'true'
+           uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

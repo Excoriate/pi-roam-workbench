@@ -37,6 +37,9 @@ that exercises your change while you work.
 | What a draft asks Pi to do        | [Drafts](model.ts) and [labels](messages.ts)      | `node --test test/workbench.test.mjs` |
 | How a choice changes the decision | [Decision board](board.ts)                        | `node --test test/board.test.mjs`     |
 
+For the public site, [build and test the page](docs/guides/local-development.md#work-on-the-website)
+with `just site`. Include the phone and desktop results in your pull request.
+
 For a bug, add a failing example first. Keep a nearby case that already
 works. For instance, a quoted code block must stay out of the player
 while an adjacent numbered example still opens at the correct step.
@@ -45,7 +48,7 @@ while an adjacent numbered example still opens at the correct step.
 
 Run `just ci` again. Target `main` and explain the reader-visible change,
 one example and one behavior you preserved. Link the issue if one exists.
-For UI changes, try the interaction in Roam and report the host version.
+For plugin UI changes, try the interaction in Roam and report the host version.
 Include a synthetic screenshot or a short account of what you saw. If you
 could not run the app, say which interaction still needs a check.
 

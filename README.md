@@ -2,10 +2,10 @@
 
 ![Workbench for Pi Roam · Follow one value through your code](docs/brand/banner.svg)
 
-[Install](#install) · [Download v1.3.1 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.1.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
+[Try the interactive demo](https://excoriate.github.io/pi-roam-workbench/#demo) · [Install](#install) · [Download v1.3.1 ZIP](https://github.com/Excoriate/pi-roam-workbench/archive/refs/tags/v1.3.1.zip) · [Community board](https://github.com/users/Excoriate/projects/8) · [Contribute](CONTRIBUTING.md)
 
 **Why does a full queue reject the next job?** Workbench turns a
-[Pi Roam](https://pi.dev/roam) answer into a walkthrough. See which layer
+[Pi Roam](https://docs.earendil.com/pi/latest/roam) answer into a walkthrough. See which layer
 owns the decision, follow a single request and read the lines that change
 the result. Turn on **Predict first** to hide each answer until you reveal it.
 
@@ -16,7 +16,7 @@ already holds three jobs when the next one arrives._
 
 ## Install
 
-In a running Pi, open **Plugins → Add plugin** and paste the pinned source.
+As the owner of a running Pi, open **Plugins → Add plugin** and paste this source.
 Roam fetches the plugin from GitHub. You can leave Node and npm out of
 the installation. The ZIP above contains the source for inspection.
 
@@ -24,8 +24,10 @@ the installation. The ZIP above contains the source for inspection.
 git:github.com/Excoriate/pi-roam-workbench@v1.3.1
 ```
 
-Check the proposed source and confirm. If you have the Roam CLI on your
-path, the equivalent command is
+Choose **Look up**. Check the repository and version. If Roam offers to
+turn on other plugins, review the checked boxes before choosing **Install**.
+
+With the Roam CLI on your path, you can also install from the terminal.
 
 ```sh
 pi-roam plugin install git:github.com/Excoriate/pi-roam-workbench@v1.3.1
@@ -48,11 +50,12 @@ function submit(n: number) { return queue(n) ? 202 : 429; }
 function queue(n: number) { return n < 3; }
 ```
 
-Open **Walk through** under the answer. Find the return from the queue.
-Does it send a status code or a boolean? Reveal the exchange. The queue
-returns `false`. The caller turns that decision into `429`.
+When the answer finishes, open **Walk through** and turn on **Predict first**.
+Find the return from the queue. Does it send a status code or a boolean?
+Choose **Reveal exchange**. The queue returns `false`. The handler turns
+that decision into `429`.
 
-Turn off **Predict first**, select the boolean and choose **Pin step**.
+Turn off **Predict first** and choose **Pin step** on the boolean return.
 Jump to the status code to compare both lines. Try the same move across
 languages with **Visual → Trace a contract** and
 [a Go field that goes missing on its way to Python](docs/guides/getting-started.md#compare-the-two-ends-of-a-contract).
