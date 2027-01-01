@@ -7,7 +7,7 @@
 		"@earendil-works/pi-roam": "^1.10.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@earendil-works/pi-roam": "1.11.0",
 		"esbuild": "0.28.2",
 		"playwright": "1.66.1",
